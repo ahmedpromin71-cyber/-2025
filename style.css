@@ -1,0 +1,1643 @@
+/* ==================== إعدادات عامة ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #34495e;
+    --accent-color: #e74c3c;
+    --success-color: #27ae60;
+    --warning-color: #f39c12;
+    --dark-color: #1a1a1a;
+    --light-color: #ecf0f1;
+    --bg-dark: #0f1419;
+    --card-dark: #1c2128;
+    --border-color: #30363d;
+    --text-light: #c9d1d9;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f1419 0%, #1a1d23 100%);
+    min-height: 100vh;
+    padding: 0;
+    direction: rtl;
+    line-height: 1.6;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ==================== الوضع النهاري ==================== */
+body.light-mode {
+    background: linear-gradient(135deg, #e8f4f8 0%, #f5f9fc 100%);
+    --primary-color: #1e5a7d;
+    --secondary-color: #2874a6;
+    --accent-color: #c0392b;
+    --success-color: #27ae60;
+    --warning-color: #d68910;
+    --dark-color: #000000;
+    --light-color: #ffffff;
+    --bg-dark: #ffffff;
+    --card-dark: #e0e0e0;
+    --border-color: #cbd5e1;
+    --text-light: #000000;
+}
+
+/* زر التبديل */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    border: 2px solid #2c3e50;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5em;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1) rotate(15deg);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+body.light-mode .theme-toggle {
+    background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+    border-color: #d68910;
+}
+
+/* ==================== نظام الصفحات ==================== */
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+/* ==================== صفحة تسجيل الدخول ==================== */
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-box {
+    background: linear-gradient(135deg, #1c2128 0%, #252d38 100%);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    padding: 40px;
+    max-width: 450px;
+    width: 100%;
+    border: 2px solid #3498db;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+/* شعار مصر في صفحة تسجيل الدخول */
+.egypt-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.parliament-logo {
+    width: 200px;
+    height: auto;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+    animation: fadeIn 1s ease;
+}
+
+.login-divider {
+    width: 80%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ffd700, transparent);
+    margin: 20px auto;
+}
+
+.login-header h1 {
+    font-size: 1.5em;
+    color: var(--text-light);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.login-header p {
+    color: #8b949e;
+    font-size: 1em;
+}
+
+.login-form {
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #3498db;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 1em;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 1em;
+    background: var(--card-dark);
+    color: var(--text-light);
+    transition: var(--transition);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.2);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+.login-error {
+    margin-top: 15px;
+    padding: 12px;
+    background: linear-gradient(135deg, #3d1616 0%, #4a1a1a 100%);
+    color: #ef4444;
+    border: 2px solid #ef4444;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+    animation: shake 0.5s;
+}
+
+.login-footer {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    color: #8b949e;
+    font-size: 0.9em;
+}
+
+/* Footer الصفحات الداخلية */
+.page-footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    border-top: 2px solid var(--border-color);
+    color: #8b949e;
+    font-size: 0.95em;
+}
+
+.page-footer p {
+    margin: 0;
+    font-weight: 500;
+}
+
+body.light-mode .page-footer {
+    color: #000000;
+    border-top-color: #a0a0a0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container {
+    max-width: 100%;
+    margin: 0;
+    background: var(--card-dark);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 20px;
+    border: none;
+    min-height: 100vh;
+}
+
+/* ==================== الصفحة الرئيسية ==================== */
+.main-header {
+    text-align: center;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: var(--text-light);
+    padding: 40px 30px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+}
+
+/* شعار مصر في الصفحة الرئيسية */
+.egypt-logo-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.parliament-logo-main {
+    width: 250px;
+    height: auto;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.header-divider {
+    width: 60%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #ffd700, transparent);
+    margin: 25px auto;
+}
+
+.header-content h1 {
+    font-size: 2.2em;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 1.2em;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+.main-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.category-card {
+    background: linear-gradient(135deg, #252d38 0%, #2a3441 100%);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+    border: 2px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.category-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    transform: scaleX(0);
+    transition: var(--transition);
+}
+
+.category-card:hover::before {
+    transform: scaleX(1);
+}
+
+.category-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+}
+
+.card-icon {
+    font-size: 4em;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.category-card h2 {
+    font-size: 1.8em;
+    color: var(--text-light);
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.category-card p {
+    color: #8b949e;
+    font-size: 1.1em;
+    margin-bottom: 25px;
+}
+
+.nav-btn {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 12px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-btn:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-md);
+}
+
+.nav-btn .arrow {
+    transition: var(--transition);
+}
+
+.nav-btn:hover .arrow {
+    transform: translateX(-5px);
+}
+
+.main-footer {
+    text-align: center;
+    padding: 20px;
+    color: #8b949e;
+    border-top: 2px solid var(--border-color);
+    margin-top: 20px;
+}
+
+/* ==================== شريط التنقل ==================== */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: linear-gradient(135deg, #252d38 0%, #2a3441 100%);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+}
+
+.back-btn {
+    background: var(--card-dark);
+    color: var(--text-light);
+    border: 2px solid var(--primary-color);
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.back-btn:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateX(5px);
+}
+
+.top-nav h2 {
+    font-size: 1.8em;
+    color: var(--text-light);
+    font-weight: 700;
+}
+
+/* ==================== قسم إدخال عدد الناخبين ==================== */
+.voters-input-section {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+    border: 2px solid #3498db;
+    position: relative;
+}
+
+.voters-input-section h3 {
+    display: none;
+}
+
+.voters-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    align-items: stretch;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 2px solid rgba(52, 152, 219, 0.3);
+    transition: var(--transition);
+}
+
+.input-group:hover {
+    border-color: #3498db;
+    background: rgba(0, 0, 0, 0.4);
+    transform: translateY(-2px);
+}
+
+.input-group label {
+    font-size: 0.75em;
+    font-weight: 600;
+    color: #3498db;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.input-group label::before {
+    content: '📋';
+    font-size: 1.1em;
+}
+
+.input-group:first-child label::before {
+    content: '📝';
+}
+
+.input-group:last-child label::before {
+    content: '✅';
+}
+
+.input-group input[type="number"] {
+    padding: 8px 10px;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1.4em;
+    font-weight: 700;
+    transition: var(--transition);
+    background: #1a1d23;
+    color: #3498db;
+    text-align: center;
+    width: 100%;
+}
+
+.input-group input[type="number"]:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+    background: #0f1419;
+    color: #5dade2;
+}
+
+.input-group input[type="number"]::placeholder {
+    color: rgba(52, 152, 219, 0.3);
+}
+
+/* ==================== قسم الإحصائيات ==================== */
+.stats-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #1e2936 0%, #252d38 100%);
+    color: white;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: var(--transition);
+    border: 2px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--accent-color);
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    border-color: var(--accent-color);
+}
+
+.stat-card:hover::before {
+    width: 100%;
+    opacity: 0.1;
+}
+
+.stat-card-warning {
+    background: linear-gradient(135deg, #3d3416 0%, #4a3f1a 100%);
+    border-color: var(--warning-color);
+}
+
+.stat-card-warning::before {
+    background: var(--warning-color);
+}
+
+.stat-card-info {
+    background: linear-gradient(135deg, #1a2d3d 0%, #1e3a4a 100%);
+    border-color: #3498db;
+}
+
+.stat-card-info::before {
+    background: #3498db;
+}
+
+.stat-icon {
+    font-size: 2.5em;
+    opacity: 0.9;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.stat-info {
+    flex: 1;
+}
+
+.stat-info h3 {
+    font-size: 0.95em;
+    font-weight: 500;
+    margin-bottom: 5px;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-number {
+    font-size: 2.2em;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    line-height: 1;
+}
+
+/* ==================== قسم الإضافة ==================== */
+.add-section {
+    background: linear-gradient(135deg, #1e2936 0%, #252d38 100%);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+}
+
+.combined-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.input-field-compact {
+    flex: 1;
+    min-width: 180px;
+    padding: 10px 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.95em;
+    transition: var(--transition);
+    background: var(--card-dark);
+    color: var(--text-light);
+}
+
+.input-field-compact:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.15);
+}
+
+.add-btn-compact {
+    background: linear-gradient(135deg, var(--success-color) 0%, #1e8449 100%);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.95em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+    white-space: nowrap;
+}
+
+.add-btn-compact:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-md);
+}
+
+.add-btn-compact:active {
+    transform: scale(0.98);
+}
+
+.delete-btn-compact {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.95em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+    white-space: nowrap;
+}
+
+.delete-btn-compact:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-md);
+    background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+}
+
+.delete-btn-compact:active {
+    transform: scale(0.98);
+}
+
+.input-field {
+    flex: 1;
+    min-width: 250px;
+    padding: 15px 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 1.1em;
+    transition: var(--transition);
+    background: var(--card-dark);
+    color: var(--text-light);
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.2);
+}
+
+.add-btn {
+    background: linear-gradient(135deg, var(--success-color) 0%, #059669 100%);
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 12px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+    white-space: nowrap;
+}
+
+.add-btn:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-md);
+}
+
+.add-btn:active {
+    transform: scale(0.98);
+}
+
+/* ==================== قسم المرشحين/القوائم ==================== */
+.candidates-section {
+    margin-bottom: 30px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.section-header h3 {
+    font-size: 1.6em;
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.sort-btn {
+    background: linear-gradient(135deg, var(--warning-color) 0%, #d97706 100%);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 10px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.sort-btn:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-md);
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.candidate-card {
+    background: linear-gradient(135deg, #252d38 0%, #2a3441 100%);
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    border: 2px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.candidate-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+}
+
+.candidate-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-color);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.card-header .votes-number {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: var(--accent-color);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    flex: 1;
+}
+
+.candidate-name {
+    font-size: 1.05em;
+    font-weight: 600;
+    color: var(--text-light);
+    text-align: center;
+    line-height: 1.3;
+}
+
+.delete-btn {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.delete-btn:hover {
+    background: #dc2626;
+    transform: scale(1.1);
+}
+
+.votes-display {
+    text-align: center;
+    margin: 12px 0;
+    padding: 10px;
+    background: transparent;
+    border-radius: 0;
+    border: none;
+}
+
+.votes-label {
+    display: none;
+}
+
+.votes-number {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--accent-color);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    transition: var(--transition);
+}
+
+.vote-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 0.95em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.vote-btn:hover {
+    transform: scale(1.03);
+    box-shadow: var(--shadow-md);
+}
+
+.vote-btn:active {
+    transform: scale(0.98);
+}
+
+/* ==================== قسم النتائج ==================== */
+.results-section {
+    margin-top: 30px;
+    padding: 25px;
+    background: linear-gradient(135deg, #1a2332 0%, #222b3a 100%);
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    animation: slideIn 0.6s ease;
+    border: 3px solid #ffd700;
+    position: relative;
+    overflow: hidden;
+}
+
+.results-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #ffd700, #f39c12, #ffd700);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.results-title {
+    font-size: 2em;
+    color: #ffd700;
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.results-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #ffd700, transparent);
+}
+
+/* ==================== جدول النتائج ==================== */
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: transparent;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #3498db;
+}
+
+.results-table thead {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+}
+
+.results-table th {
+    padding: 15px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.1em;
+    color: #ffd700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 2px solid #3498db;
+    border-bottom: 3px solid #ffd700;
+}
+
+.results-table th:first-child {
+    border-top-right-radius: 12px;
+}
+
+.results-table th:last-child {
+    border-top-left-radius: 12px;
+}
+
+.results-table tbody tr {
+    background: linear-gradient(135deg, #252d38 0%, #2a3441 100%);
+    transition: var(--transition);
+}
+
+.results-table tbody tr:hover {
+    background: linear-gradient(135deg, #2a3441 0%, #323c4d 100%);
+    transform: scale(1.01);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.results-table tbody tr:last-child td:first-child {
+    border-bottom-right-radius: 12px;
+}
+
+.results-table tbody tr:last-child td:last-child {
+    border-bottom-left-radius: 12px;
+}
+
+.results-table td {
+    padding: 15px;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 1.05em;
+    border: 2px solid #3498db;
+}
+
+/* صف الفائز */
+.winner-row {
+    background: linear-gradient(135deg, #1e4620 0%, #27ae60 50%, #229954 100%) !important;
+    border: 2px solid #ffd700 !important;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5) !important;
+    animation: winnerPulse 2s infinite;
+}
+
+@keyframes winnerPulse {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+    }
+}
+
+.winner-row td {
+    color: #fff !important;
+    font-weight: 700;
+}
+
+.winner-row .name-cell {
+    color: #ffd700 !important;
+    font-size: 1.2em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* خلايا الجدول */
+.rank-cell {
+    font-size: 1.5em;
+    font-weight: 700;
+    width: 80px;
+}
+
+.name-cell {
+    text-align: right;
+    font-weight: 600;
+    font-size: 1.1em;
+    padding-right: 20px !important;
+}
+
+.votes-cell {
+    font-weight: 700;
+    color: #3498db;
+    font-size: 1.2em;
+}
+
+.winner-row .votes-cell {
+    color: #ffd700 !important;
+}
+
+.percentage-cell {
+    font-weight: 700;
+    color: #3498db;
+    font-size: 1.3em;
+}
+
+.winner-row .percentage-cell {
+    color: #ffd700 !important;
+    font-size: 1.5em;
+}
+
+.progress-cell {
+    width: 200px;
+    padding: 10px 15px !important;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3498db 0%, #2980b9 100%);
+    border-radius: 20px;
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    box-shadow: 0 0 10px rgba(52, 152, 219, 0.5);
+}
+
+.result-item.winner .progress-fill {
+    background: linear-gradient(90deg, #ffd700 0%, #f39c12 50%, #ffd700 100%);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+    animation: progressShine 2s infinite;
+}
+
+@keyframes progressShine {
+    0%, 100% {
+        filter: brightness(1);
+    }
+    50% {
+        filter: brightness(1.2);
+    }
+}
+
+/* ==================== رسائل التنبيه ==================== */
+.alert {
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 1.1em;
+    font-weight: 600;
+    animation: shake 0.5s ease;
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, #3d3416 0%, #4a3f1a 100%);
+    color: #fbbf24;
+    border: 2px solid var(--warning-color);
+}
+
+.alert-error {
+    background: linear-gradient(135deg, #3d1616 0%, #4a1a1a 100%);
+    color: #ef4444;
+    border: 2px solid var(--accent-color);
+}
+
+.alert-success {
+    background: linear-gradient(135deg, #163d23 0%, #1a4a2a 100%);
+    color: #10b981;
+    border: 2px solid var(--success-color);
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #8b949e;
+}
+
+.empty-state-icon {
+    font-size: 5em;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+.empty-state-text {
+    font-size: 1.3em;
+    font-weight: 500;
+}
+
+/* ==================== تنسيقات الوضع النهاري للعناصر ==================== */
+body.light-mode .container {
+    background: #ffffff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .main-header {
+    background: linear-gradient(135deg, #1e5a7d 0%, #2874a6 100%);
+    color: #ffffff;
+}
+
+body.light-mode .category-card {
+    background: linear-gradient(135deg, #d3d3d3 0%, #e0e0e0 100%);
+    border: 2px solid #a0a0a0;
+}
+
+body.light-mode .category-card h2,
+body.light-mode .category-card p {
+    color: #000000;
+}
+
+body.light-mode .top-nav {
+    background: linear-gradient(135deg, #d3d3d3 0%, #e0e0e0 100%);
+}
+
+body.light-mode .top-nav h2 {
+    color: #000000;
+}
+
+body.light-mode .voters-input-section {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    border-color: #2196f3;
+}
+
+body.light-mode .input-group {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: #90caf9;
+}
+
+body.light-mode .input-group label {
+    color: #1565c0;
+}
+
+body.light-mode .input-group input[type="number"] {
+    background: #ffffff;
+    color: #1565c0;
+    border-color: #90caf9;
+}
+
+body.light-mode .stat-card {
+    background: linear-gradient(135deg, #d3d3d3 0%, #e0e0e0 100%);
+    border-color: #a0a0a0;
+    color: #000000;
+}
+
+body.light-mode .stat-card::before {
+    background: #2196f3;
+}
+
+body.light-mode .stat-info h3 {
+    color: #000000;
+}
+
+body.light-mode .stat-number {
+    color: #000000;
+}
+
+body.light-mode .add-section {
+    background: linear-gradient(135deg, #d3d3d3 0%, #e0e0e0 100%);
+    border-color: #a0a0a0;
+}
+
+body.light-mode .input-field-compact,
+body.light-mode .input-field {
+    background: #f5f5f5;
+    color: #000000;
+    border-color: #a0a0a0;
+}
+
+body.light-mode .candidate-card {
+    background: linear-gradient(135deg, #d3d3d3 0%, #e0e0e0 100%);
+    border-color: #a0a0a0;
+}
+
+body.light-mode .candidate-name {
+    color: #000000;
+}
+
+body.light-mode .card-header .votes-number {
+    color: #c0392b;
+}
+
+body.light-mode .votes-display {
+    background: transparent;
+}
+
+body.light-mode .results-section {
+    background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+    border-color: #ffa000;
+}
+
+body.light-mode .results-title {
+    color: #e65100;
+}
+
+body.light-mode .results-table {
+    border-color: #1565c0;
+}
+
+body.light-mode .results-table th {
+    background: linear-gradient(135deg, #1e5a7d 0%, #2874a6 100%);
+    color: #ffd700;
+    border-color: #1565c0;
+}
+
+body.light-mode .results-table tbody tr {
+    background: linear-gradient(135deg, #d3d3d3 0%, #e0e0e0 100%);
+}
+
+body.light-mode .results-table td {
+    color: #000000;
+    border-color: #1565c0;
+}
+
+body.light-mode .votes-cell {
+    color: #000000;
+}
+
+body.light-mode .percentage-cell {
+    color: #000000;
+}
+
+body.light-mode .progress-fill {
+    background: linear-gradient(90deg, #2196f3 0%, #1976d2 100%);
+}
+
+body.light-mode .login-box {
+    background: linear-gradient(135deg, #d3d3d3 0%, #e0e0e0 100%);
+    border-color: #2196f3;
+}
+
+body.light-mode .login-header h1 {
+    color: #000000;
+}
+
+body.light-mode .login-header p {
+    color: #000000;
+}
+
+body.light-mode .form-group label {
+    color: #000000;
+}
+
+body.light-mode .form-group input {
+    background: #f5f5f5;
+    color: #000000;
+    border-color: #a0a0a0;
+}
+
+/* ==================== التصميم المتجاوب ==================== */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+        border-radius: 0;
+    }
+
+    .header-content h1 {
+        font-size: 1.6em;
+    }
+
+    .subtitle {
+        font-size: 0.95em;
+    }
+
+    .main-cards {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .top-nav {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .top-nav h2 {
+        font-size: 1.3em;
+    }
+
+    /* بيانات الناخبين */
+    .voters-input-section {
+        padding: 10px;
+    }
+
+    .voters-form {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .input-group {
+        padding: 8px 10px;
+    }
+
+    .input-group input[type="number"] {
+        font-size: 1.2em;
+    }
+
+    /* البطاقات الإحصائية */
+    .stats-section {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .stat-icon {
+        font-size: 2em;
+    }
+
+    .stat-info h3 {
+        font-size: 0.8em;
+    }
+
+    .stat-number {
+        font-size: 1.8em;
+    }
+
+    /* قسم الإضافة والحذف */
+    .add-section {
+        padding: 12px;
+    }
+
+    .combined-form {
+        gap: 8px;
+    }
+
+    .input-field-compact {
+        min-width: 100%;
+        font-size: 0.9em;
+        padding: 8px 12px;
+    }
+
+    .add-btn-compact,
+    .delete-btn-compact {
+        width: 100%;
+        padding: 10px 15px;
+    }
+
+    /* البطاقات */
+    .cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+    }
+
+    .candidate-card {
+        padding: 12px;
+    }
+
+    .card-header .votes-number {
+        font-size: 2em;
+    }
+
+    .candidate-name {
+        font-size: 0.95em;
+    }
+
+    .vote-btn {
+        padding: 8px;
+        font-size: 0.9em;
+    }
+
+    /* الأقسام */
+    .section-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .section-header h3 {
+        font-size: 1.3em;
+    }
+
+    .sort-btn {
+        width: 100%;
+    }
+
+    /* النتائج */
+    .result-item {
+        padding: 15px;
+    }
+
+    .result-item.winner::before {
+        font-size: 1.5em;
+        top: 10px;
+        left: 10px;
+    }
+
+    .result-name {
+        font-size: 1.2em;
+    }
+
+    .result-percentage {
+        font-size: 1.3em;
+    }
+
+    /* الصفحة الرئيسية */
+    .category-card {
+        padding: 25px;
+    }
+
+    .card-icon {
+        font-size: 3em;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 0;
+    }
+
+    .container {
+        padding: 10px;
+    }
+
+    .main-header {
+        padding: 25px 15px;
+        border-radius: 0;
+    }
+
+    .header-content h1 {
+        font-size: 1.3em;
+    }
+
+    .subtitle {
+        font-size: 0.85em;
+    }
+
+    /* بيانات الناخبين */
+    .voters-input-section {
+        padding: 8px;
+        margin-bottom: 10px;
+    }
+
+    .input-group label {
+        font-size: 0.7em;
+    }
+
+    .input-group input[type="number"] {
+        font-size: 1.1em;
+        padding: 6px 8px;
+    }
+
+    /* البطاقات الإحصائية */
+    .stats-section {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 10px;
+    }
+
+    .stat-icon {
+        font-size: 1.8em;
+    }
+
+    .stat-number {
+        font-size: 1.6em;
+    }
+
+    /* البطاقات */
+    .cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 10px;
+    }
+
+    .candidate-card {
+        padding: 10px;
+    }
+
+    .card-header .votes-number {
+        font-size: 1.8em;
+    }
+
+    .candidate-name {
+        font-size: 0.9em;
+    }
+
+    .vote-btn {
+        padding: 8px;
+        font-size: 0.85em;
+    }
+
+    /* قسم الإضافة */
+    .add-section {
+        padding: 10px;
+    }
+
+    .combined-form {
+        flex-direction: column;
+    }
+
+    .input-field-compact {
+        font-size: 0.85em;
+    }
+
+    /* الأقسام */
+    .section-header h3 {
+        font-size: 1.1em;
+    }
+
+    /* النتائج */
+    .results-title {
+        font-size: 1.4em;
+    }
+
+    .result-item {
+        padding: 12px;
+    }
+
+    .result-name {
+        font-size: 1em;
+    }
+
+    /* الصفحة الرئيسية */
+    .category-card {
+        padding: 20px;
+    }
+
+    .card-icon {
+        font-size: 2.5em;
+    }
+
+    .category-card h2 {
+        font-size: 1.4em;
+    }
+
+    .category-card p {
+        font-size: 0.95em;
+    }
+}

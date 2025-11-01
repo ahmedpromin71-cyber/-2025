@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام التصويت الانتخابي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ==================== صفحة تسجيل الدخول ==================== -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-box">
+                <div class="login-header">
+                    <div class="egypt-logo">
+                        <img src="logo.svg" alt="شعار مجلس النواب المصري" class="parliament-logo">
+                    </div>
+                    <div class="login-divider"></div>
+                    <h1>نظام التصويت والفرز الانتخابي</h1>
+                    <p>تسجيل الدخول للمتابعة</p>
+                </div>
+                
+                <form id="loginForm" class="login-form" onsubmit="return false;">
+                    <div class="form-group">
+                        <label for="username">اسم المستخدم</label>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            placeholder="أدخل اسم المستخدم"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">كلمة المرور</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            placeholder="أدخل كلمة المرور"
+                            required
+                        >
+                    </div>
+                    
+                    <button type="submit" class="login-btn" onclick="login()">
+                        🔓 تسجيل الدخول
+                    </button>
+                    
+                    <div id="loginError" class="login-error" style="display: none;"></div>
+                </form>
+                
+                <div class="login-footer">
+                    <p>نظام إدارة انتخابات متكامل Ahmed Ellithy - © 2025</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== الصفحة الرئيسية ==================== -->
+    <div id="homePage" class="page">
+        <div class="container">
+            <!-- زر التبديل بين الوضع النهاري والليلي -->
+            <button class="theme-toggle" onclick="toggleTheme()" title="تبديل الوضع">
+                <span class="theme-icon">🌙</span>
+            </button>
+            
+            <header class="main-header">
+                <div class="egypt-logo-main">
+                    <img src="logo.svg" alt="شعار مجلس النواب المصري" class="parliament-logo-main">
+                </div>
+                <div class="header-divider"></div>
+                <div class="header-content">
+                    <h1>🗳️ نظام التصويت والفرز الانتخابي</h1>
+                    <p class="subtitle">اختر الفئة التي تريد إدارتها</p>
+                </div>
+            </header>
+
+            <div class="main-cards">
+                <div class="category-card individuals-card">
+                    <div class="card-icon">👤</div>
+                    <h2>المرشحون الأفراد</h2>
+                    <p>إدارة والتصويت للمرشحين المستقلين</p>
+                    <button class="nav-btn" onclick="showPage('individualsPage')">
+                        الدخول إلى قسم الأفراد
+                        <span class="arrow">←</span>
+                    </button>
+                </div>
+
+                <div class="category-card lists-card">
+                    <div class="card-icon">📋</div>
+                    <h2>القوائم الحزبية</h2>
+                    <p>إدارة والتصويت للقوائم والأحزاب</p>
+                    <button class="nav-btn" onclick="showPage('listsPage')">
+                        الدخول إلى قسم القوائم
+                        <span class="arrow">←</span>
+                    </button>
+                </div>
+            </div>
+
+            <footer class="page-footer">
+                <p>نظام إدارة انتخابات متكامل Ahmed Ellithy - © 2025</p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- ==================== صفحة المرشحين الأفراد ==================== -->
+    <div id="individualsPage" class="page">
+        <div class="container">
+            <nav class="top-nav">
+                <button class="back-btn" onclick="showPage('homePage')">
+                    → العودة للرئيسية
+                </button>
+                <h2>👤 المرشحون الأفراد</h2>
+            </nav>
+
+            <!-- قسم إدخال عدد الناخبين -->
+            <div class="voters-input-section">
+                <h3>📝 بيانات الناخبين</h3>
+                <div class="voters-form">
+                    <div class="input-group">
+                        <label>عدد الناخبين في الكشف:</label>
+                        <input type="number" id="candidateRegisteredVoters" min="0" placeholder="0" oninput="updateCandidateStats()">
+                    </div>
+                    <div class="input-group">
+                        <label>عدد الناخبين الفعليين:</label>
+                        <input type="number" id="candidateActualVoters" min="0" placeholder="0" oninput="updateCandidateStats()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <h3>إجمالي المرشحين</h3>
+                        <p class="stat-number" id="totalCandidates">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🗳️</div>
+                    <div class="stat-info">
+                        <h3>إجمالي الأصوات الصحيحة</h3>
+                        <p class="stat-number" id="totalCandidateVotes">0</p>
+                    </div>
+                </div>
+                <div class="stat-card stat-card-warning">
+                    <div class="stat-icon">❌</div>
+                    <div class="stat-info">
+                        <h3>الأصوات الباطلة</h3>
+                        <p class="stat-number" id="candidateInvalidVotes">0</p>
+                    </div>
+                </div>
+                <div class="stat-card stat-card-info">
+                    <div class="stat-icon">🚫</div>
+                    <div class="stat-info">
+                        <h3>الممتنعون عن التصويت</h3>
+                        <p class="stat-number" id="candidateAbstained">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="add-section">
+                <div class="combined-form">
+                    <input 
+                        type="text" 
+                        id="candidateName" 
+                        placeholder="أدخل اسم المرشح..."
+                        class="input-field-compact"
+                    >
+                    <button onclick="addCandidate()" class="add-btn-compact">
+                        ➕ إضافة
+                    </button>
+                    <input 
+                        type="text" 
+                        id="deleteCandidateName" 
+                        placeholder="اسم للحذف..."
+                        class="input-field-compact"
+                    >
+                    <button onclick="deleteCandidateByName()" class="delete-btn-compact">
+                        🗑️ حذف
+                    </button>
+                </div>
+            </div>
+
+            <div class="candidates-section">
+                <div class="section-header">
+                    <h3>📋 قائمة المرشحين</h3>
+                    <button onclick="sortCandidateResults()" class="sort-btn">
+                        📊 فرز النتائج
+                    </button>
+                </div>
+                <div id="candidatesContainer" class="cards-grid"></div>
+            </div>
+
+            <div id="candidateResultsSection" class="results-section" style="display: none;">
+                <h3 class="results-title">🏆 نتائج الفرز النهائية</h3>
+                <div id="candidateResultsContainer"></div>
+            </div>
+            
+            <footer class="page-footer">
+                <p>نظام إدارة انتخابات متكامل Ahmed Ellithy - © 2025</p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- ==================== صفحة القوائم الحزبية ==================== -->
+    <div id="listsPage" class="page">
+        <div class="container">
+            <nav class="top-nav">
+                <button class="back-btn" onclick="showPage('homePage')">
+                    → العودة للرئيسية
+                </button>
+                <h2>📋 القوائم الحزبية</h2>
+            </nav>
+
+            <!-- قسم إدخال عدد الناخبين -->
+            <div class="voters-input-section">
+                <h3>📝 بيانات الناخبين</h3>
+                <div class="voters-form">
+                    <div class="input-group">
+                        <label>عدد الناخبين في الكشف:</label>
+                        <input type="number" id="listRegisteredVoters" min="0" placeholder="0" oninput="updateListStats()">
+                    </div>
+                    <div class="input-group">
+                        <label>عدد الناخبين الفعليين:</label>
+                        <input type="number" id="listActualVoters" min="0" placeholder="0" oninput="updateListStats()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <h3>إجمالي القوائم</h3>
+                        <p class="stat-number" id="totalLists">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🗳️</div>
+                    <div class="stat-info">
+                        <h3>إجمالي الأصوات الصحيحة</h3>
+                        <p class="stat-number" id="totalListVotes">0</p>
+                    </div>
+                </div>
+                <div class="stat-card stat-card-warning">
+                    <div class="stat-icon">❌</div>
+                    <div class="stat-info">
+                        <h3>الأصوات الباطلة</h3>
+                        <p class="stat-number" id="listInvalidVotes">0</p>
+                    </div>
+                </div>
+                <div class="stat-card stat-card-info">
+                    <div class="stat-icon">🚫</div>
+                    <div class="stat-info">
+                        <h3>الممتنعون عن التصويت</h3>
+                        <p class="stat-number" id="listAbstained">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="add-section">
+                <div class="combined-form">
+                    <input 
+                        type="text" 
+                        id="listName" 
+                        placeholder="أدخل اسم القائمة..."
+                        class="input-field-compact"
+                    >
+                    <button onclick="addList()" class="add-btn-compact">
+                        ➕ إضافة
+                    </button>
+                    <input 
+                        type="text" 
+                        id="deleteListName" 
+                        placeholder="اسم للحذف..."
+                        class="input-field-compact"
+                    >
+                    <button onclick="deleteListByName()" class="delete-btn-compact">
+                        🗑️ حذف
+                    </button>
+                </div>
+            </div>
+
+            <div class="candidates-section">
+                <div class="section-header">
+                    <h3>📋 قائمة الأحزاب</h3>
+                    <button onclick="sortListResults()" class="sort-btn">
+                        📊 فرز النتائج
+                    </button>
+                </div>
+                <div id="listsContainer" class="cards-grid"></div>
+            </div>
+
+            <div id="listResultsSection" class="results-section" style="display: none;">
+                <h3 class="results-title">🏆 نتائج الفرز النهائية</h3>
+                <div id="listResultsContainer"></div>
+            </div>
+            
+            <footer class="page-footer">
+                <p>نظام إدارة انتخابات متكامل Ahmed Ellithy - © 2025</p>
+            </footer>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
